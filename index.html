@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#050508">
+<title>RafaBacBo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #08080F;
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(240,192,64,0.10) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  animation: fadeUp 0.7s ease both;
+}
+
+/* LOGO */
+.logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(240,192,64,0.6);
+  background: #13131E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 900;
+  color: #F0C040;
+  letter-spacing: -1px;
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-top: -18px;
+}
+
+/* BIG OFFER */
+.offer {
+  text-align: center;
+}
+
+.offer-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #F0C040;
+  background: rgba(240,192,64,0.1);
+  border: 1px solid rgba(240,192,64,0.25);
+  border-radius: 50px;
+  padding: 5px 14px;
+  margin-bottom: 18px;
+}
+
+.offer-title {
+  font-size: clamp(32px, 10vw, 42px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.offer-title .highlight {
+  color: #F0C040;
+}
+
+.offer-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.45);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* DIVIDER */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+
+/* SMALL PROOF */
+.proof {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+}
+.proof-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00E676;
+  animation: blink 1.2s infinite;
+  flex-shrink: 0;
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* CTA BUTTON */
+.cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background: #229ED9;
+  border-radius: 18px;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  animation: pulse 2.5s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s;
+}
+.cta:active { transform: scale(0.97); }
+
+.cta::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  animation: shimmer 2.2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 6px 30px rgba(34,158,217,0.45); }
+  50% { box-shadow: 0 6px 50px rgba(34,158,217,0.65); }
+}
+
+.tg-icon { width: 26px; height: 26px; flex-shrink: 0; }
+
+.cta-note {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  text-align: center;
+}
+.cta-note span { color: #F0C040; font-weight: 600; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+ <img src="imagem_bot.jpg" style="width:72px;height:72px;border-radius:50%;border:2.5px solid rgba(240,192,64,0.6);object-fit:cover">
+  <div class="name">RafaBacBo</div>
+
+  <!-- OFFER -->
+  <div class="offer">
+    <div class="offer-label">🎁 Oferta Exclusiva</div>
+    <h1 class="offer-title">
+      Devolvemos o teu<br>
+      primeiro depósito<br>
+      até <span class="highlight">€50</span>
+    </h1>
+    <p class="offer-sub">
+      Ferramenta de Inteligência Artificial<br>para BacBo — sinais em tempo real
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="proof">
+    <span class="proof-dot"></span>
+    Centenas de membros ativos agora
+  </div>
+
+  <!-- Substitui o href pelo link do teu bot Telegram -->
+  <a href="https://t.me/rafabacboo_bot" class="cta">
+    <svg class="tg-icon" viewBox="0 0 24 24" fill="none">
+      <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.008 9.464c-.148.663-.543.825-1.1.513l-3.038-2.238-1.465 1.41c-.162.162-.298.298-.61.298l.218-3.086 5.619-5.074c.245-.217-.053-.337-.378-.12L7.44 14.48l-2.98-.93c-.648-.203-.66-.648.135-.96l11.63-4.485c.54-.196 1.013.12.837.143z" fill="white"/>
+    </svg>
+    Fala Comigo!
+  </a>
+
+  <p class="cta-note">Grátis · <span>Bónus de €50 garantido</span></p>
+
+</div>
+
+</body>
+</html>
